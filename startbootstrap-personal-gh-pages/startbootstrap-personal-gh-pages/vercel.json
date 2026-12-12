@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/fotosintesis", "destination": "/#fotosintesis", "permanent": true },
+    { "source": "/aun-estoy-a-tiempo", "destination": "/#tiempo", "permanent": true },
     { "source": "/poder-mentira(.html)?", "destination": "/#engano", "permanent": true },
     { "source": "/salomon(.html)?", "destination": "/#abnegacion", "permanent": true },
     { "source": "/arte-naturaleza(.html)?", "destination": "/#arte", "permanent": true },
@@ -12,7 +12,7 @@
     { "source": "/gracias(.html)?", "destination": "/#cartas", "permanent": true },
     { "source": "/projects(.html)?", "destination": "/#hemeroteca", "permanent": true },
     { "source": "/corrections(.html)?", "destination": "/#fe-de-erratas", "permanent": true },
-    { "source": "/diary/2025/10/fotosintesis(/)?", "destination": "/#fotosintesis", "permanent": true },
+    { "source": "/diary/2025/10/aun-estoy-a-tiempo(/)?", "destination": "/#tiempo", "permanent": true },
     { "source": "/diary/:path*", "destination": "/", "permanent": true },
     { "source": "/diary", "destination": "/", "permanent": true }
   ]

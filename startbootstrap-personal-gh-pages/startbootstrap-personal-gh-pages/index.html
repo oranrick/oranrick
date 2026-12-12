@@ -220,6 +220,7 @@ figcaption{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:8px}
 .poema{max-width:720px;margin-top:56px}
 .poema .est{margin:0 0 38px;font:400 clamp(19px,1.6vw,22px)/1.72 var(--text)}
 .poema .est span{display:block;padding-left:1.6em;text-indent:-1.6em;text-wrap:balance}
+@media (max-width:640px){.poema{margin-top:40px}.poema .est{font-size:17px;line-height:1.65;margin-bottom:30px}.poema .est span{padding-left:1.2em;text-indent:-1.2em}}
 
 .pull:before{content:'«';position:absolute;left:-.62em;top:.32em;font:900 1.6em/1 var(--head);color:var(--mark)}
 .pull{color:var(--ink)!important}
@@ -516,9 +517,9 @@ html[data-theme=night] .clip{background:#1F1D19;color:#ECE5D7;box-shadow:0 14px 
 .clip-engano{grid-column:6/10;--r:1.6deg;margin-top:-6px;padding-top:24px}
 .clip-abnegacion{grid-column:10/13;grid-row:1/3;--r:-1deg;margin-top:40px}
 .clip-arte{grid-column:2/8;--r:1.1deg;margin-top:-36px}
-.clip-fotosintesis{grid-column:1/7;--r:1.4deg;margin-top:-6px}
-.clip-fotosintesis .verso{margin:4px 0 16px;padding-left:16px;border-left:3px solid var(--mark);font:italic 400 clamp(17px,1.35vw,19px)/1.5 var(--text)}
-.clip-fotosintesis .verso span{display:block;padding-left:1.2em;text-indent:-1.2em;text-wrap:balance}
+.clip-tiempo{grid-column:1/7;--r:1.4deg;margin-top:-6px}
+.clip-tiempo .verso{margin:4px 0 16px;padding-left:16px;border-left:3px solid var(--mark);font:italic 400 clamp(17px,1.35vw,19px)/1.5 var(--text)}
+.clip-tiempo .verso span{display:block;padding-left:1.2em;text-indent:-1.2em;text-wrap:balance}
 .clip-engano blockquote{margin:12px 0 14px;font:900 clamp(34px,3.4vw,52px)/.88 var(--head);color:var(--mark);position:relative;padding-left:.45em}
 .clip-engano blockquote:before{content:'«';position:absolute;left:-.1em;top:-.02em}
 .clip-engano h3{font-size:clamp(24px,2.2vw,30px)}
@@ -585,7 +586,7 @@ html[data-theme=night] .ira-note{background:#1F1D19;color:#ECE5D7}
 @media (max-width:980px){
  .clips{grid-template-columns:minmax(0,1fr);gap:18px}
  .clip{grid-column:1!important;grid-row:auto!important;margin-top:0!important}
- .clip-kali{--r:-1.4deg}.clip-barreiro{--r:1deg}.clip-engano{--r:1.2deg}.clip-abnegacion{--r:-.8deg}.clip-arte{--r:1deg}.clip-fotosintesis{--r:-1deg}
+ .clip-kali{--r:-1.4deg}.clip-barreiro{--r:1deg}.clip-engano{--r:1.2deg}.clip-abnegacion{--r:-.8deg}.clip-arte{--r:1deg}.clip-tiempo{--r:-1deg}
  .clip-abnegacion .clip-img img{aspect-ratio:16/10}
  .desk{height:auto;display:flex;flex-direction:column;gap:14px}.icard{position:relative;width:100%;left:0!important;top:0!important;aspect-ratio:auto}
  .stop{width:auto!important;margin-left:34px!important;margin-bottom:46px}
@@ -733,7 +734,7 @@ function trace(s,seed){ // calma = onda suave, polarización = picos
 const fmt=s=>lang==='es'?s.toFixed(2).replace('.',','):s.toFixed(2);
 
 const PIECES=[
- {id:'fotosintesis',typ:{es:'Poesía',en:'Poetry'},title:{es:'Fotosíntesis',en:'Photosynthesis'},d:'2025-10-31',min:1,img:null},
+ {id:'tiempo',typ:{es:'Poesía',en:'Poetry'},title:{es:'Aún estoy a tiempo',en:'I still have time'},d:'2025-10-16',min:2,img:null},
  {id:'kali',typ:{es:'Crítica musical',en:'Music review'},title:{es:'Amor, duelo y libertad: el álbum más íntimo de Kali Uchis',en:'Love, grief and freedom: Kali Uchis’s most intimate album'},d:'2025-06-30',min:4,img:null},
  {id:'engano',typ:{es:'Opinión',en:'Opinion'},title:{es:'La política del engaño',en:'The politics of deception'},d:'2025-04-05',min:6,img:null},
  {id:'barreiro',typ:{es:'Entrevista',en:'Interview'},title:{es:'«El amor es el mayor hackeo»',en:'“Love is the ultimate hack”'},d:'2025-04-05',min:33,img:null},
@@ -947,18 +948,16 @@ const ART={
   ['q','El bebé muerto en la obra no es un detalle más que adorna la pintura: explica profundamente parte de la causalidad de la situación.'],
   ['p','En definitiva, la pintura es una escena llena de fuerza, emocionalidad, belleza y significado. Es también un cuadro más en los pasillos del maravilloso Thyssen, pero absolutamente una experiencia histórica que se debe vivir. El juicio de Salomón ha fascinado a las personas durante siglos. Tiene conexiones profundas con la sabiduría, la justicia y la compasión, y su mensaje sigue siendo relevante hoy en día. Giordano representa vívidamente la historia y nos recuerda que, en manos de poder legítimo, la justicia siempre triunfa sobre la injusticia.']
  ]},
- fotosintesis:{d:'2025-10-31',slug:'fotosintesis',layout:'poema',kicker:{es:'Poesía',en:'Poetry'},title:{es:'Fotosíntesis',en:'Photosynthesis'},deck:{es:'Me siento como una planta con tallo débil, aún sin florecer.',en:'I feel like a plant with a fragile stem, not yet in bloom.'},min:1,hero:null,next:'kali',
+ tiempo:{d:'2025-10-16',slug:'aun-estoy-a-tiempo',layout:'poema',kicker:{es:'Poesía',en:'Poetry'},title:{es:'Aún estoy a tiempo',en:'I still have time'},deck:{es:'¿Para qué es la juventud? ¿Para gastarla bailando, besando, follando o construyendo un porvenir que aún no aparece?',en:'What is youth for? To spend it dancing, kissing, making love, or building a future that has yet to appear?'},min:2,hero:null,next:'kali',
  body:[
-  ['est',['Me siento como una planta','Una planta con tallo débil,','Con apenas hojas,','Que aún no ha florecido y aún no se acostumbra a su maceta']],
-  ['est',['Dicen que cuando se es joven hay que echar raíces,','Pero yo me siento deshidratada en una esquina de un cuarto sin luz']],
-  ['est',['Lucho por sobrevivir como el cactus que soy, intento capturar cualquier partícula de agua en el aire','Aire tan denso y traicionero, tan incierto, que depende del azar']],
-  ['est',['Realmente soy una orquídea luchando por ser un cactus','Una flor tropical intentando resistir el Sáhara','Ojalá poder estar en ese vasto desierto','Así al menos cuando muera podré mirar al cielo, a las constelaciones, de donde vengo']]
- ],
- body_en:[
-  ['est',['I feel like a plant—','A plant with a fragile stem,','With barely any leaves,','That hasn’t bloomed yet and still doesn’t fit its own pot.']],
-  ['est',['They say that when you’re young you must grow roots,','But I feel dehydrated in the corner of a room with no light.']],
-  ['est',['I fight to survive like the cactus I think I am, trying to capture any particle of water in the air—','Air so dense and treacherous, so uncertain, left to chance.']],
-  ['est',['I’m really an orchid trying to become a cactus,','A tropical flower struggling to endure the Sahara.','I wish I could be in that vast desert—','At least then, when I die, I could look up at the sky, at the constellations, where I come from.']]
+  ['est',['¿Para qué es la juventud?','Será para gastarla','Gastarla bailando, besando, follando','Gastarla construyendo un mejor porvenir']],
+  ['est',['¿Y dónde está el porvenir?','¿En qué piso tengo que parar?','También dicen que “hay que vivir el presente”','¡A la vez que tengo que ver por mi futuro!','Un futuro con dolencias de bailar, besar, follar','O un futuro con dolencias de cargar, trabajar, construir']],
+  ['est',['¿Y es que no se puede construir bailando, besando y follando?','Pero claro, bailar no es solo bailar','Bailar es trasnochar, pegarme el subidón, meter sustancias en mi cuerpo','O al menos ese es el bailar que he conocido','Y besar no es solo besar, y follar no es solo follar']],
+  ['est',['¿Acaso el problema está en mí?','Hay gente que baila sin trasnochar','Hay gente que besa de la forma más animal','Hay gente que folla de la forma más pasional']],
+  ['est',['¿Acaso la solución es la gratitud?','¡Soy un afortunado!','¿O será que es el sistema?','¡Me quejo mucho del sistema!','Y es que no sé si es que estoy en la edad antifa o es que con el tiempo se acepta la pequeñez individual']],
+  ['est',['Mi corazón me dice que la respuesta, que está dentro de mí mismo, está con los otros','Y es tan extraño…','Empiezo a escribir pensando en “la crisis de los 23” —un titular cómico, por cierto—','O sobre el rico es rico porque es rico','O de cualquier cosa']],
+  ['est',['Y siempre termino pensando lo mismo…','El amor es más grande que todo esto','Y el amor puede sanarme y sanar a todos']],
+  ['est',['Porque amarme no es solo amarme a mí sino amar a todos','Porque yo soy todos y todos soy yo','Y sin yo no hay todos','Y sin todos no hay nada']]
  ]},
  kali:{d:'2025-06-30',slug:'kali-uchis',layout:'album',kicker:{es:'Crítica musical',en:'Music review'},title:{es:'Amor, duelo y libertad',en:'Love, grief and freedom'},deck:{es:'Sincerely, el álbum más íntimo de Kali Uchis: un disco para escuchar despacio.',en:'Sincerely, Kali Uchis’s most intimate album: a record to listen to slowly.'},min:4,hero:null,next:'engano',
  ficha:[['Título','Sincerely'],['Artista','Kali Uchis'],['Fecha','9 de mayo de 2025'],['Sello','Capitol Records / Left Music'],['Producción','Josh Crocker, Kali Uchis, Tom Henry, Dylan Wiggins'],['Géneros','R&B alternativo, dream pop, soul, psicodelia latina']],
@@ -1087,12 +1086,12 @@ const CV={
 const cvRows=list=>list.map(([w,a,b,c])=>`<div class="cv-row"><div class="when">${typeof w==='string'?w:L(w)}</div><div><div class="what">${typeof a==='string'?a:L(a)}</div><div class="where">${L(b)}</div><p>${L(c)}</p></div></div>`).join('');
 
 /* ---------- corpus y concordancia ---------- */
-const PG={engano:2,abnegacion:3,arte:4,kali:5};const SHORT={fotosintesis:'Fotosíntesis',engano:'Engaño',abnegacion:'Salomón',arte:'Arte',kali:'Kali'};
+const PG={engano:2,abnegacion:3,arte:4,kali:5};const SHORT={engano:'Engaño',abnegacion:'Salomón',arte:'Arte',kali:'Kali'};
 const STOP=new Set('encontramos podemos vemos ninguna ninguno siempre nunca hacen convertido convierte encontrar llega llegar quiere quieren mejor menos mayor mayoría diferentes diferente a al algo algunas algunos ante antes aquel aquella aquellas aquello aquellos aqui aquí asi así aun aún cada casi como con contra cual cuales cualquier cuando cuanto de del desde donde dos el él ella ellas ello ellos en entre era eran es esa esas ese eso esos esta está están estaba estas este esto estos fue fueron ha han hace hacen hacer hacia hasta hay la las le les lo los mas más me mi mientras misma mismo muy nada ni no nos nosotros o otra otras otro otros para pero poco por porque que qué quien quienes se sea según ser si sí sido sin sino sobre solo sólo son su sus tal también tan tanto te tiene tienen todo todos toda todas tras tu tú un una uno unos unas usted y ya yo él cuya cuyo vez veces aunque además entonces sin embargo mucho muchos mucha muchas otro cómo donde dónde cual puede pueden parte forma través través hecho hacía haber había habían ante bien cada vez sus tras esta estas este esto lado tipo tipos ahora aquí allí cual cuál fue ser será sido tenía tener mismo misma esa ese eso estos estas así decir dice dijo entre durante incluso sobre todo cosa cosas manera nuevo nueva nuevas nuevos gran grandes primera primer primero sido mientras momento solo sola alguna alguno algunas sea siendo tienen hacia toda'.split(' '));
 let CORP=null,selWord=null,pendingWord=null;
 function corpus(){
  if(CORP)return CORP;
- const docs=Object.entries(ART).filter(([id,a])=>a.layout!=='entrevista').map(([id,a])=>({id,text:a.body.filter(b=>['p','v','est'].includes(b[0])).map(b=>b[0]==='est'?b[1].join(' '):b[1]).join(' ')}));
+ const docs=Object.entries(ART).filter(([id,a])=>a.layout!=='entrevista').map(([id,a])=>({id,text:a.body.filter(b=>['p','v'].includes(b[0])).map(b=>b[1]).join(' ')}));
  const cnt={},where={};
  docs.forEach(d=>{(d.text.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[]).forEach(w=>{const k=w.toLowerCase();if(k.length<4||STOP.has(k))return;cnt[k]=(cnt[k]||0)+1;(where[k]=where[k]||new Set()).add(d.id)})});
  Object.keys(cnt).forEach(k=>{if(k.endsWith('s')&&cnt[k.slice(0,-1)]){const b=k.slice(0,-1);cnt[b]+=cnt[k];where[k].forEach(x=>where[b].add(x));delete cnt[k]}});
@@ -1218,8 +1217,8 @@ function clips(){
    <div class="clip-img"><img src="img/salo-2.jpg" alt="" loading="lazy"></div>${meta('abnegacion')}<h3 data-vt="abnegacion">${L(P.abnegacion.title)}</h3><p>${es?'La maternidad en El juicio de Salomón, de Luca Giordano.':'Motherhood in Luca Giordano’s The Judgment of Solomon.'}</p>${pg('abnegacion')}</a>
   <a class="clip clip-arte" href="#arte" data-id="arte"><span class="tape t4"></span>
    <div class="clip-img"><img src="img/portadaarte.jpg" alt="" loading="lazy"><span class="mini-ticket">${es?'Entrada':'Ticket'}<b>CaixaForum</b></span></div>${meta('arte')}<h3 data-vt="arte">${L(P.arte.title)}</h3><p>${es?'Un siglo de biomorfismo, sala por sala.':'A century of biomorphism, room by room.'}</p>${pg('arte')}</a>
-  <a class="clip clip-fotosintesis" href="#fotosintesis" data-id="fotosintesis"><span class="tape t2"></span>
-   ${meta('fotosintesis')}<h3 data-vt="fotosintesis">${L(P.fotosintesis.title)}</h3><p class="verso">${(es?['Realmente soy una orquídea luchando por ser un cactus','Una flor tropical intentando resistir el Sáhara']:['I’m really an orchid trying to become a cactus,','A tropical flower struggling to endure the Sahara.']).map(l=>`<span>${l}</span>`).join('')}</p>${pg('fotosintesis')}</a>
+  <a class="clip clip-tiempo" href="#tiempo" data-id="tiempo"><span class="tape t2"></span>
+   ${meta('tiempo')}<h3 data-vt="tiempo">${L(P.tiempo.title)}</h3><p class="verso" lang="es">${['El amor es más grande que todo esto','Y el amor puede sanarme y sanar a todos'].map(l=>`<span>${l}</span>`).join('')}</p>${pg('tiempo')}</a>
   <a class="clip clip-barreiro" href="#barreiro" data-id="barreiro"><span class="tape t3"></span>
    ${meta('barreiro')}<blockquote>${es?'El amor es el mayor hackeo.':'Love is the ultimate hack.'}</blockquote><h3>Alberto Barreiro</h3><p>${es?'Una conversación sobre desinformación, democracia, IA y amor.':'A conversation on disinformation, democracy, AI and love.'}</p>${pg('barreiro')}</a>
  </div>`;
